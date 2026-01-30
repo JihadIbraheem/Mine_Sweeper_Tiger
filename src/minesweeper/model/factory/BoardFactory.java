@@ -25,13 +25,28 @@ public class BoardFactory {
      * @param difficulty The game difficulty level
      * @return A fully initialized Board ready for gameplay
      */
-    public static Board createBoard(Difficulty difficulty) {
-        return new Board(
+//    public static Board createBoard(Difficulty difficulty) {
+//        return new Board(
+//            difficulty.gridSize,
+//            difficulty.mines,
+//            difficulty.questions,
+//            difficulty.surprises
+//        );
+//    }
+	//Updated By WOLF
+	public static Board createBoard(Difficulty difficulty) {
+        //Create the board with basic settings
+        Board board = new Board(
             difficulty.gridSize,
             difficulty.mines,
             difficulty.questions,
             difficulty.surprises
         );
+        
+        //Call the new placement method we just wrote
+        board.placeExtraTurnCells(difficulty.extraTurns);
+        
+        return board;
     }
 
     /**

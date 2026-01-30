@@ -3,7 +3,7 @@ package minesweeper.model;
 public class Cell {
     // Nested enum for cell types
     public enum CellType {
-        EMPTY, NUMBER, MINE, QUESTION, SURPRISE
+        EMPTY, NUMBER, MINE, QUESTION, SURPRISE, EXTRA_TURN /*<---- ADDED BY WOLF---->*/
     }
     
     private CellType type;

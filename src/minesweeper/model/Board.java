@@ -151,6 +151,25 @@ public class Board {
             cells[pos[0]][pos[1]].setType(Cell.CellType.SURPRISE);
         }
     }
+    
+    // Added this method to place extraturn cells By WOLF
+    public void placeExtraTurnCells(int count) {
+        Random rand = new Random();
+        int placed = 0;
+        
+        while (placed < count) {
+            int r = rand.nextInt(size);
+            int c = rand.nextInt(size);
+            
+            Cell cell = cells[r][c];
+            
+            // Only place on empty cells (don't overwrite mines, numbers, or other specials)
+            if (cell.getType() == Cell.CellType.EMPTY) {
+                cell.setType(Cell.CellType.EXTRA_TURN);
+                placed++;
+            }
+        }
+    }
 
     public boolean isValid(int row, int col) {
         return row >= 0 && row < size && col >= 0 && col < size;

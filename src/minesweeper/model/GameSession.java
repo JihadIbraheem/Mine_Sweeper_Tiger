@@ -11,9 +11,13 @@ import minesweeper.model.scoring.ScoringStrategy;
 public class GameSession {
     // Nested enum for game difficulty
     public enum Difficulty {
-        EASY(9, 10, 6, 2, 10, 5),
-        MEDIUM(13, 26, 7, 3, 8, 8),
-        HARD(16, 44, 11, 4, 6, 12);
+//        EASY(9, 10, 6, 2, 10, 5),
+//        MEDIUM(13, 26, 7, 3, 8, 8),
+//        HARD(16, 44, 11, 4, 6, 12);
+    	// Updated the constructors with the new number at the end - WOLF
+        EASY(9, 10, 6, 2, 4, 10, 5),   // 4 Extra Turns: (6+2)/2=4
+        MEDIUM(13, 26, 7, 3, 5, 8, 8), // 5 Extra Turns: (7+3)/2=5
+        HARD(16, 44, 11, 4, 7, 6, 12); // 7 Extra Turns: (11+4)/2=7
 
         public final int gridSize;
         public final int mines;
@@ -21,17 +25,29 @@ public class GameSession {
         public final int surprises;
         public final int startingLives;
         public final int activationCost;
+        public final int extraTurns; // <--- Add this field by WOLF
 
 
-        Difficulty(int gridSize, int mines, int questions, int surprises, 
+//        Difficulty(int gridSize, int mines, int questions, int surprises, 
+//                   int startingLives, int activationCost) {
+//            this.gridSize = gridSize;
+//            this.mines = mines;
+//            this.questions = questions;
+//            this.surprises = surprises;
+//            this.startingLives = startingLives;
+//            this.activationCost = activationCost;
+//
+//        }
+        // Updated Constructor by WOLF
+        Difficulty(int gridSize, int mines, int questions, int surprises, int extraTurns, // <--- Add parameter
                    int startingLives, int activationCost) {
             this.gridSize = gridSize;
             this.mines = mines;
             this.questions = questions;
             this.surprises = surprises;
+            this.extraTurns = extraTurns; // <--- Assign it
             this.startingLives = startingLives;
             this.activationCost = activationCost;
-
         }
     }
     
@@ -46,6 +62,8 @@ public class GameSession {
     private String playerBName;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+    // Added this new field by WOLF
+    private boolean extraTurnActive = false;
 
 
 
@@ -88,7 +106,17 @@ public class GameSession {
     
     public boolean isPlayerATurn() { return isPlayerATurn; }
     public void setPlayerATurn(boolean turn) { this.isPlayerATurn = turn; }
-    public void switchTurn() { this.isPlayerATurn = !this.isPlayerATurn; }
+    //uPDATED THIS METHOD TO MATCH SWAP REQUIREMENT - WOLF
+    public void switchTurn() {
+    	if (extraTurnActive) {
+            // Logic: If extra turn is active, consume it and DO NOT switch players
+            extraTurnActive = false; 
+            System.out.println("Extra turn used! Player " + (isPlayerATurn ? "A" : "B") + " goes again.");
+        } else {
+            // Standard behavior: Switch players
+            this.isPlayerATurn = !this.isPlayerATurn;
+        } 
+    }
     public String getPlayerAName() {
         return playerAName;
     }
@@ -110,6 +138,10 @@ public class GameSession {
     public String getPlayerBName() {
         return playerBName;
     }
+    
+    // Added Getter and Setter for the new field by WOLF
+    public boolean isExtraTurnActive() { return extraTurnActive; }
+    public void setExtraTurnActive(boolean active) { this.extraTurnActive = active; }
 
 
 

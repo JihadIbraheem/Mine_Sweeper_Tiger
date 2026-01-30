@@ -76,6 +76,9 @@ public class GameController {
                 case SURPRISE:
                     gameSession.addScore(1);
                     break;
+                case EXTRA_TURN: // <--- Add this case by WOLF
+                    gameSession.addScore(1);
+                    break;
             }
         }
     }
@@ -524,6 +527,27 @@ public class GameController {
         }
 
         return feedback.toString();
+    }
+    
+    /*---- Activation of Extra turn Method Added by WOLF ----*/
+    public String activateAdditionalTurnTile(Cell cell) {
+        // 1. Check if they have enough points (same cost as other specials)
+        int activationCost = gameSession.getDifficulty().activationCost;
+        if (gameSession.getSharedScore() < activationCost) {
+            return "Not enough points! Need " + activationCost + " points.";
+        }
+
+        // 2. Deduct Cost and Mark Used
+        gameSession.addScore(-activationCost);
+        cell.setUsed(true);
+
+        // 3. Enable the Extra Turn in the Session
+        gameSession.setExtraTurnActive(true);
+
+        // 4. Return Feedback String for the UI
+        return "EXTRA TURN ACTIVATED!\n\n" +
+               "Cost: -" + activationCost + " points\n" +
+               "Current Player gets one additional move!";
     }
 
     public int[] revealRandomMineTile(Board board) {

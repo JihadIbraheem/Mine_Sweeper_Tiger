@@ -447,7 +447,8 @@ public class MinesweeperGame extends JFrame {
                     createLegend("1", "Number", new Color(100, 150, 255)),
                     createLegend("🚩", "Flag", new Color(255, 80, 80)),
                     createLegend("?", "Question", new Color(255, 200, 50)),
-                    createLegend("🎁", "Surprise", new Color(200, 100, 255))
+                    createLegend("🎁", "Surprise", new Color(200, 100, 255)),
+                    createLegend("✚", "Extra Turn", new Color(50, 255, 50)) //Added This By WOLF
             };
 
             headerPanel.add(titleLabel);
@@ -574,8 +575,27 @@ public class MinesweeperGame extends JFrame {
                     activateQuestionTile();
                 } else if (cell.getType() == Cell.CellType.SURPRISE) {
                     activateSurpriseTile();
-                }
+                } else if (cell.getType() == Cell.CellType.EXTRA_TURN) { // <--- Added this bY WOLF
+            		activateAdditionalTurnTile();
+            	}
             }
+       
+        }
+        //Helper method added by WOLF
+        private void activateAdditionalTurnTile() {
+            // 1. Call the controller method we created earlier
+            String feedback = controller.activateAdditionalTurnTile(cell);
+            
+            // 2. Show the result to the user
+            JOptionPane.showMessageDialog(MinesweeperGame.this, 
+                    feedback, 
+                    "Extra Turn", 
+                    JOptionPane.INFORMATION_MESSAGE);
+
+            // 3. Update UI
+            updateDisplay();
+            updateGameDisplay();
+            
         }
 
         private void handleRightClick() {
@@ -865,6 +885,15 @@ public class MinesweeperGame extends JFrame {
                         setText(cell.isUsed() ? "✓" : "🎁");
                         setBackground(cell.isUsed() ?
                                 new Color(50, 40, 60) : new Color(70, 40, 80));
+                        break;
+                    //Added by WOLF
+                    case EXTRA_TURN:
+                        // Show checkmark if used, otherwise show +
+                        setText(cell.isUsed() ? "✓" : "✚"); 
+                        // Green color scheme
+                        setForeground(new Color(50, 255, 50));
+                        setBackground(cell.isUsed() ? 
+                                new Color(30, 60, 30) : new Color(40, 80, 40));
                         break;
                 }
             } else {
